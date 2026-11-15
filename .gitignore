@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+!.env.example
+
+# Build, test, and tooling output
+build/
+dist/
+*.whl
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.pyright/
+.ruff_cache/
+
+# IDE, notebook, and operating system files
+.vscode/
+.idea/
+*.swp
+*.swo
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Local data and generated analysis output
+/data/raw/*
+/output/*
+!/data/.gitkeep
+!/output/.gitkeep
+
+

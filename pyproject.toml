@@ -1,0 +1,39 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "laserkarta"
+version = "0.1.0"
+description = "AI-Assisted Grain Tracking and Quantitative Analysis of In-Situ TEM analysis"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "opencv-python",
+    "pyyaml",
+    "rasterio",
+    "geopandas",
+    "shapely",
+    "jupyter",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+laserkarta = "laserkarta.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
