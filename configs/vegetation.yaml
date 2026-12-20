@@ -1,0 +1,65 @@
+# Vegetation Analysis Configuration
+
+input:
+  folder: 'data/vegetation'
+  raster_format: 'png' # Specify the raster file format (e.g., 'tif', 'png', etc.)
+  raster_colors: # RGB values for the raster colors
+    white: [255, 255, 255]
+    yellow: [255, 219, 166]
+    green1: [200, 254, 200]
+    green2: [180, 246, 180]
+    green3: [160, 239, 160]
+    green4: [140, 231, 140]
+    green5: [120, 224, 120]
+    green6: [100, 217, 100]
+    green7: [80, 209, 80]
+
+groupings:
+  # ISOM name, number, color (RGB), minimum area (width, height), minimum width, and their corresponding input color groupings.
+  - name: 'Forest'
+    colors: ['white']
+    ISOM_number: 405
+    ISOM_color: [255, 255, 255] # (RGB)
+    ISOM_min_area: [15, 15] # meters * meters
+    ISOM_min_width: null # meters
+
+  - name: 'Open land'
+    colors: ['yellow']
+    ISOM_number: 403
+    ISOM_color: [247, 216, 159]
+    ISOM_min_area: [15, 15]
+    ISOM_min_width: null
+
+  - name: Vegetation, slow
+    colors: ['green1', 'green2', 'green3']
+    ISOM_number: 406
+    ISOM_color: [217, 231, 207]
+    ISOM_min_area: [15, 15]
+    ISOM_min_width: 6
+
+  - name: Vegetation, walk
+    colors: ['green4', 'green5']
+    ISOM_number: 408
+    ISOM_color: [176, 207, 156]
+    ISOM_min_area: [10.5, 10.5]
+    ISOM_min_width: 4.5
+
+  - name: Vegetation, fight
+    colors: ['green6', 'green7']
+    ISOM_number: 410
+    ISOM_color: [110, 175, 89]
+    ISOM_min_area: [8, 8]
+    ISOM_min_width: 3.8
+
+polygonization:
+  connectivity: 4 # Specify the connectivity for polygonization (4 or 8)
+  filtering:
+    min_area: True # Whether to filter polygons based on minimum area
+    min_width: True # Whether to filter polygons based on minimum width
+
+smoothing:
+  enabled: True # Whether to apply smoothing to the polygons
+  smoothing_factor: 0.5 # Smoothing factor (between 0 and 1)
+
+output:
+  folder: 'output/vegetation'
